@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClutchX Registration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07040e;color:#fff;font:16px/1.45 system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:28px 18px 40px}
+header{text-align:center}header img{width:96px;border-radius:22px}h1{margin:12px 0 0;font:italic 900 34px/1 system-ui}h1 b{color:#a82bff}
+.tag{color:#b9a8d8;font-size:12px;letter-spacing:4px;margin:8px 0 24px}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px;border-radius:12px;border:1px solid #3a2a5c;background:#130c22;color:#fff;font-size:16px}
+.check{display:flex;gap:10px;font-weight:400;color:#cfc3e6}.check input{width:20px;height:20px;flex:none}
+fieldset{border:1px solid #3a2a5c;border-radius:12px;display:flex;gap:24px}
+button{padding:16px;border:0;border-radius:14px;background:#8f17f5;color:#fff;font:800 17px system-ui}
+#msg{text-align:center;color:#ff9db0}#done{text-align:center;padding:28px;border:1px solid #a82bff;border-radius:18px}
+footer{margin-top:22px;text-align:center;color:#8f80ac;font-size:12px}[hidden]{display:none!important}
+</style></head><body><main>
+<header><img src="logo.png" alt="" onerror="this.remove()"><h1>CLUTCH<b>X</b></h1><p class="tag">COMPETE. CLUTCH. CONQUER.</p></header>
+<form id="f">
+<label>Player name<input type="text" name="name" required maxlength="40"></label>
+<label>Free Fire MAX UID<input type="text" name="uid" required inputmode="numeric" pattern="[0-9]{6,14}" title="6 to 14 digits"></label>
+<label>In-game name<input type="text" name="ign" required maxlength="30"></label>
+<label>WhatsApp number<input type="tel" name="phone" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></label>
+<label>Email (optional)<input type="email" name="email" maxlength="80"></label>
+<fieldset><legend>Tournament type</legend><label class="check"><input type="radio" name="type" value="Free" checked> Free</label><label class="check"><input type="radio" name="type" value="Paid"> Paid</label></fieldset>
+<label class="check" id="ageRow" hidden><input type="checkbox" name="adult" value="yes">I am 18 or older.</label>
+<label class="check"><input type="checkbox" name="consent" value="yes" required>ClutchX may save these details and contact me about tournaments.</label>
+<button id="b">REGISTER NOW</button><div id="msg" role="alert"></div>
+</form>
+<div id="done" hidden><h2>You're registered!</h2><p>We'll message you on WhatsApp with match details.</p></div>
+<footer>24/7 customer support. Not affiliated with or endorsed by Garena.</footer>
+</main><script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbxvz0NMCKEOfVJPvLZDbmLMKqTPymu-ruK7PVRxvNIHKU6A680EcTebSIs6SZI04yZz0A/exec";
+const f=document.getElementById('f'),b=document.getElementById('b'),msg=document.getElementById('msg'),age=document.getElementById('ageRow');
+f.addEventListener('change',()=>{const paid=f.elements.type.value==='Paid';age.hidden=!paid;f.elements.adult.required=paid});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.textContent='';b.disabled=true;b.textContent='SAVING...';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f))});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error);
+    f.hidden=true;document.getElementById('done').hidden=false;
+  }catch(err){msg.textContent=err.message==='duplicate'?'This UID is already registered for this tournament type.':'Could not register. Check your internet and try again.'}
+  b.disabled=false;b.textContent='REGISTER NOW';
+});
+</script></body></html>
