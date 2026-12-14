@@ -42,7 +42,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const CATS=['Free','Full Map','Clash Squad','Lone Wolf'],MAPS=['Bermuda','Purgatory','Kalahari','Alpine','NeXTerra','Solara','Iron Cage'];
-let D=null,token=get('cx_token'),adminKey='',A=null,tab='All',period='all',amount=0,photo='',loaded=false;
+let D=null,token=get('cx_token'),adminKey='',A=null,tab='All',period='all',amount=0,photo='',loaded=false,hasApk=false;
+const inApp=matchMedia('(display-mode: standalone)').matches||document.referrer.startsWith('android-app://');
+if(!inApp&&/Android/i.test(navigator.userAgent))fetch('ClutchX.apk',{method:'HEAD'}).then(r=>{if(r.ok){hasApk=true;render()}}).catch(()=>{});
 
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
 async function api(a,d={},quiet){
@@ -77,7 +79,7 @@ const card=m=>`<a class="c" href="#match/${m.id}"><b>${esc(m.name)}</b><div clas
 
 const V={};
 V.home=()=>{const list=D.matches.filter(m=>['Open','Closed'].includes(m.status)&&(tab==='All'||m.cat===tab));
-  return bar()+banners()+'<div class="tabs">'+['All',...CATS].map(c=>`<button data-tab="${c}" class="${tab===c?'on':''}">${c}</button>`).join('')+'</div>'+(list.map(card).join('')||'<div class="c m">No matches here right now.</div>')+nav('home')};
+  return bar()+banners()+(hasApk?'<a class="btn o" href="ClutchX.apk" download>⬇ Download the Android app</a>':'')+'<div class="tabs">'+['All',...CATS].map(c=>`<button data-tab="${c}" class="${tab===c?'on':''}">${c}</button>`).join('')+'</div>'+(list.map(card).join('')||'<div class="c m">No matches here right now.</div>')+nav('home')};
 V.match=id=>{const m=D.matches.find(x=>x.id===id);if(!m)return bar()+'<div class="c">Match not found.</div>'+nav('home');
   const me=D.me;let join='';
   if(m.mine)join='<a class="btn o" href="#matches">You have joined. See My matches</a>';
