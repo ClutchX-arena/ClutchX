@@ -1,44 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClutchX Registration</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08050f"><title>ClutchX</title><link rel="icon" href="icon.jpg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07040e;color:#fff;font:16px/1.45 system-ui,sans-serif}
-main{max-width:440px;margin:auto;padding:28px 18px 40px}
-header{text-align:center}header img{width:96px;border-radius:22px}h1{margin:12px 0 0;font:italic 900 34px/1 system-ui}h1 b{color:#a82bff}
-.tag{color:#b9a8d8;font-size:12px;letter-spacing:4px;margin:8px 0 24px}
-form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600;font-size:14px}
-input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px;border-radius:12px;border:1px solid #3a2a5c;background:#130c22;color:#fff;font-size:16px}
-.check{display:flex;gap:10px;font-weight:400;color:#cfc3e6}.check input{width:20px;height:20px;flex:none}
-fieldset{border:1px solid #3a2a5c;border-radius:12px;display:flex;gap:24px}
-button{padding:16px;border:0;border-radius:14px;background:#8f17f5;color:#fff;font:800 17px system-ui}
-#msg{text-align:center;color:#ff9db0}#done{text-align:center;padding:28px;border:1px solid #a82bff;border-radius:18px}
-footer{margin-top:22px;text-align:center;color:#8f80ac;font-size:12px}[hidden]{display:none!important}
-</style></head><body><main>
-<header><img src="logo.png" alt="" onerror="this.remove()"><h1>CLUTCH<b>X</b></h1><p class="tag">COMPETE. CLUTCH. CONQUER.</p></header>
-<form id="f">
-<label>Player name<input type="text" name="name" required maxlength="40"></label>
-<label>Free Fire MAX UID<input type="text" name="uid" required inputmode="numeric" pattern="[0-9]{6,14}" title="6 to 14 digits"></label>
-<label>In-game name<input type="text" name="ign" required maxlength="30"></label>
-<label>WhatsApp number<input type="tel" name="phone" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></label>
-<label>Email (optional)<input type="email" name="email" maxlength="80"></label>
-<fieldset><legend>Tournament type</legend><label class="check"><input type="radio" name="type" value="Free" checked> Free</label><label class="check"><input type="radio" name="type" value="Paid"> Paid</label></fieldset>
-<label class="check" id="ageRow" hidden><input type="checkbox" name="adult" value="yes">I am 18 or older.</label>
-<label class="check"><input type="checkbox" name="consent" value="yes" required>ClutchX may save these details and contact me about tournaments.</label>
-<button id="b">REGISTER NOW</button><div id="msg" role="alert"></div>
-</form>
-<div id="done" hidden><h2>You're registered!</h2><p>We'll message you on WhatsApp with match details.</p></div>
-<footer>24/7 customer support. Not affiliated with or endorsed by Garena.</footer>
-</main><script>
-const ENDPOINT="https://script.google.com/macros/s/AKfycbxvz0NMCKEOfVJPvLZDbmLMKqTPymu-ruK7PVRxvNIHKU6A680EcTebSIs6SZI04yZz0A/exec";
-const f=document.getElementById('f'),b=document.getElementById('b'),msg=document.getElementById('msg'),age=document.getElementById('ageRow');
-f.addEventListener('change',()=>{const paid=f.elements.type.value==='Paid';age.hidden=!paid;f.elements.adult.required=paid});
-f.addEventListener('submit',async e=>{
-  e.preventDefault();msg.textContent='';b.disabled=true;b.textContent='SAVING...';
+*{box-sizing:border-box;margin:0}
+body{background:#08050f;color:#f4efff;font:15px/1.45 system-ui,sans-serif}
+#app{max-width:460px;margin:auto;min-height:100vh;padding:16px 16px 90px;background:radial-gradient(90% 320px at 50% 0,#31086b,transparent)}
+i{color:#b45cff}h2{font-size:19px;margin:14px 0 10px}a{color:#c98bff;text-decoration:none}
+.top{display:flex;align-items:center;gap:8px;font:italic 900 23px system-ui;margin-bottom:12px}.top img{height:34px;border-radius:9px}.bal{margin-left:auto;font:700 14px system-ui;background:#2b0d55;padding:7px 14px;border-radius:20px;color:#fff}
+.c{display:block;background:#140d23;border:1px solid #2e2148;border-radius:16px;padding:13px 14px;margin-bottom:10px;color:inherit}
+.gold{color:#ffd23f;font-weight:900}.green{color:#5dffa0}.red{color:#ff7a8a}.m{color:#a596c4;font-size:13px;margin:3px 0}.mid{text-align:center}.big{font-size:19px}
+.btn{display:block;width:100%;border:0;background:linear-gradient(90deg,#7a0ee0,#a82bff);color:#fff;border-radius:12px;padding:13px;text-align:center;font:800 15px system-ui;margin:9px 0;cursor:pointer}
+.btn.o{background:#140d23;border:1px solid #6b2fb0}.btn[disabled]{opacity:.45}
+input,select{width:100%;border:1px solid #3a2a5c;background:#0f0a1b;color:#fff;border-radius:12px;padding:13px;font:15px system-ui;margin:4px 0 10px;color-scheme:dark}
+input:disabled{opacity:.5}label{font-size:13px;color:#a596c4}label input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0}.row span:last-child{text-align:right;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:11px}.tabs button{border:1px solid #4a2a80;background:none;color:#fff;border-radius:20px;padding:7px 12px;font-size:13px;white-space:nowrap}.tabs button.on{background:#8f17f5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #8b35e8;border-radius:20px}.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:716/560;background:#160430 center/cover}
+.slide div{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(5,2,10,.92))}.slide b{display:block;font:900 italic 30px/1.1 system-ui;text-transform:uppercase}
+.dots{display:flex;gap:6px;justify-content:center;margin:9px 0}.dots i{width:7px;height:7px;border-radius:4px;background:#4a2a80}.dots i.on{background:#c98bff}
+.av{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;border:2px solid #8b35e8}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:460px;margin:auto;background:#0f0a1b;border-top:1px solid #2e2148}.nav a{flex:1;text-align:center;font-size:11px;color:#8f80ac;padding:8px 0 12px}.nav span{display:block;font-size:19px}.nav a.on{color:#c98bff}
+.test{border:1px dashed #ffd23f;color:#ffd23f;border-radius:10px;padding:7px;text-align:center;font-size:12.5px;margin-bottom:10px}
+.qr{width:190px;margin:8px auto;background:#fff;padding:12px;border-radius:14px;position:relative}.qr svg{display:block;fill:#111}.qr em{position:absolute;inset:0;margin:auto;height:36px;width:130px;background:#fff;color:#c00;font:900 21px/32px system-ui;text-align:center;border:3px solid #c00}
+#toast{position:fixed;left:16px;right:16px;bottom:80px;max-width:428px;margin:auto;background:#fff;color:#14082a;border-radius:12px;padding:12px;text-align:center;font-weight:700;z-index:8;display:none}
+#busy{position:fixed;inset:0;background:rgba(8,5,15,.6);z-index:7;display:none;place-items:center;font-weight:800}
+#splash{position:fixed;inset:0;z-index:9;background:#000;overflow:hidden;transition:opacity .5s}
+#art{position:absolute;left:50%;top:50%;height:max(100vh,177.6vw);aspect-ratio:736/1307;transform:translate(-50%,-50%);animation:zoom 5s ease-out forwards}
+#art img{width:100%;height:100%}
+.eye{position:absolute;left:47.8%;top:20.8%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffb02a 0,#ff7a0055 35%,transparent 70%);mix-blend-mode:screen;animation:pulse 1.4s infinite}
+.smoke{position:absolute;inset:25% -40% 25%;background:radial-gradient(40% 30% at 65% 50%,#aaa3,transparent),radial-gradient(30% 20% at 30% 70%,#aaa2,transparent);animation:drift 5s linear infinite alternate}
+.spark{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffa928;box-shadow:0 0 8px #ff8a00;animation:rise linear infinite}
+.foot{position:absolute;left:0;right:0;bottom:22px;text-align:center}.foot img{width:34%;max-width:160px}
+.bar{height:6px;width:56%;max-width:260px;margin:8px auto;background:#3c2d1e;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:#ffaa1e;animation:fill 2.8s ease-in-out forwards}
+@keyframes zoom{to{transform:translate(-50%,-50%) scale(1.08)}}@keyframes pulse{50%{opacity:.35}}@keyframes drift{to{transform:translateX(18%)}}@keyframes rise{to{transform:translate(30px,-90vh);opacity:0}}@keyframes fill{from{width:4%}to{width:100%}}
+</style></head><body>
+<div id="splash"><div id="art"><img src="loading.jpg" alt=""><div class="eye"></div><div class="smoke"></div></div><div class="foot"><img src="logo.png" alt="ClutchX"><div class="bar"><b></b></div><div class="m">LOADING</div></div></div>
+<div id="app"></div><div id="busy">Please wait...</div><div id="toast"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxvz0NMCKEOfVJPvLZDbmLMKqTPymu-ruK7PVRxvNIHKU6A680EcTebSIs6SZI04yZz0A/exec';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const CATS=['Free','Full Map','Clash Squad','Lone Wolf'],MAPS=['Bermuda','Purgatory','Kalahari','Alpine','NeXTerra','Solara','Iron Cage'];
+let D=null,token=get('cx_token'),adminKey='',A=null,tab='All',period='all',amount=0,photo='',loaded=false;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+async function api(a,d={},quiet){
+  if(!quiet)$('#busy').style.display='grid';
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f))});
+    const r=await fetch(API,{method:'POST',body:new URLSearchParams({a,t:token,d:JSON.stringify(d)})});
     const j=await r.json();
-    if(!j.ok)throw new Error(j.error);
-    f.hidden=true;document.getElementById('done').hidden=false;
-  }catch(err){msg.textContent=err.message==='duplicate'?'This UID is already registered for this tournament type.':'Could not register. Check your internet and try again.'}
-  b.disabled=false;b.textContent='REGISTER NOW';
+    if(!j.ok){if(j.code==='login'){token='';put('cx_token','');D=null;location.hash='#login';load();return}toast(j.error||'Please try again.');return}
+    return j;
+  }catch(e){toast('No connection. Check your internet and try again.')}
+  finally{$('#busy').style.display='none'}
+}
+async function act(a,d,msg,go){const j=await api(a,d);if(!j)return;D=j;if(msg)toast(msg);if(go&&location.hash!==go)location.hash=go;else render()}
+async function load(){const j=await api(token?'state':'public',{},true);if(j)D=j;loaded=true;render()}
+
+const when=s=>s?new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Date to be announced';
+const rs=n=>'₹'+n;
+const reward=m=>!m.fee?(m.prize?'Prize '+rs(m.prize):'Free to play'):[m.prize?'Win '+rs(m.prize):'',m.kill?rs(m.kill)+' per kill':''].filter(Boolean).join(' + ')||'Match';
+const row=(a,b,c='')=>`<div class="row"><span>${a}</span><span class="${c}">${b}</span></div>`;
+const isOpen=m=>m.status==='Open'&&m.joined<m.slots;
+const bar=()=>`<div class="top"><img src="icon.jpg" alt=""><span>CLUTCH<i>X</i></span><a class="bal" href="#${D&&D.me?'wallet':'login'}">${D&&D.me?rs(+(D.me.dep+D.me.win).toFixed(2)):'Log in'}</a></div>`;
+const nav=on=>'<div class="nav">'+[['⌂','Home','home'],['♜','Wallet','wallet'],['⚑','Matches','matches'],['♛','Ranks','ranks'],['☺','Profile','profile']].map(([i,n,h])=>`<a href="#${h}" class="${on===h?'on':''}"><span>${i}</span>${n}</a>`).join('')+'</div>';
+const TEST='<div class="test">TEST MODE: pretend money only. Do not pay anyone real money.</div>';
+
+function banners(){
+  const max=(c,k)=>Math.max(0,...D.matches.filter(m=>m.cat===c&&m.status==='Open').map(m=>m[k]));
+  const k=max('Full Map','kill'),c=max('Clash Squad','prize'),l=max('Lone Wolf','prize');
+  const b=[['Free Matches','Join free · Play now','Free'],['Full Map',k?'Up to ₹'+k+' for every kill':'Coming soon','Full Map'],['Clash Squad',c?'Winning team gets up to ₹'+c:'Coming soon','Clash Squad'],['Lone Wolf',l?'1 vs 1 · Win up to ₹'+l:'Coming soon','Lone Wolf']];
+  return `<div class="slider" id="sl">${b.map((x,i)=>`<div class="slide" data-cat="${x[2]}" style="background-image:url(banner${i+1}.jpg)"><div><b>${x[0]}</b><span class="gold">${x[1]}</span></div></div>`).join('')}</div><div class="dots" id="dots">${b.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+}
+const card=m=>`<a class="c" href="#match/${m.id}"><b>${esc(m.name)}</b><div class="gold big">${reward(m)}</div><div class="m">${m.fee?'Entry '+rs(m.fee):'Free entry'} · ${esc(when(m.date))}</div><div class="m">${m.joined}/${m.slots} players · ${esc(m.map)}</div><div class="btn ${m.mine||!isOpen(m)?'o':''}">${m.mine?'Joined ✓':isOpen(m)?'View and join':m.joined>=m.slots?'Full':'Closed'}</div></a>`;
+
+const V={};
+V.home=()=>{const list=D.matches.filter(m=>['Open','Closed'].includes(m.status)&&(tab==='All'||m.cat===tab));
+  return bar()+banners()+'<div class="tabs">'+['All',...CATS].map(c=>`<button data-tab="${c}" class="${tab===c?'on':''}">${c}</button>`).join('')+'</div>'+(list.map(card).join('')||'<div class="c m">No matches here right now.</div>')+nav('home')};
+V.match=id=>{const m=D.matches.find(x=>x.id===id);if(!m)return bar()+'<div class="c">Match not found.</div>'+nav('home');
+  const me=D.me;let join='';
+  if(m.mine)join='<a class="btn o" href="#matches">You have joined. See My matches</a>';
+  else if(!isOpen(m))join='<button class="btn" disabled>'+(m.joined>=m.slots?'Match is full':'Match closed')+'</button>';
+  else if(!me)join='<a class="btn" href="#login">Log in to join</a>';
+  else if(!me.ign||!me.uid)join='<a class="btn" href="#edit">Add your UID to join</a>';
+  else join=`<form id="join" data-id="${m.id}"><div class="c">${row('Playing as',esc(me.ign)+' · '+esc(me.uid))}${m.fee?row('Wallet balance',rs(+(me.dep+me.win).toFixed(2)))+row('Entry fee','- '+rs(m.fee)):''}</div>${m.fee&&!me.adult?'<label><input type="checkbox" name="adult" required>I am 18 or older and accept the rules.</label>':''}${m.fee>me.dep+me.win?'<a class="btn" href="#add">Add money first</a>':`<button class="btn">${m.fee?'Join for '+rs(m.fee):'Join free'}</button>`}</form>`;
+  return bar()+`<h2>${esc(m.name)}</h2><div class="c">${row('Reward',reward(m),'gold')}${row('Date and time',esc(when(m.date)))}${row('Map',esc(m.map))}${row('Entry fee',m.fee?rs(m.fee):'Free')}${row('Players joined',m.joined+' / '+m.slots)}${row('Minimum players',m.min)}</div><div class="c m">No hacks or emulators. The fee is refunded if the match is cancelled.</div>${join}`+nav('home')};
+V.login=()=>`<div class="mid"><img src="logo.png" style="width:220px;margin:20px auto" alt="ClutchX"></div><h2>Log in</h2><form id="login"><input name="phone" inputmode="numeric" maxlength="10" placeholder="Mobile number" required><input name="pin" type="password" inputmode="numeric" maxlength="6" placeholder="6 digit PIN" required><button class="btn">Log in</button></form><h2>New player?</h2><form id="signup"><input name="name" maxlength="30" placeholder="Your name" required><input name="phone" inputmode="numeric" maxlength="10" placeholder="Mobile number" required><input name="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Make a 6 digit PIN" required><button class="btn o">Create account</button></form><div class="m mid">Never use your bank or UPI PIN here.</div>`+nav('profile');
+V.wallet=()=>bar()+TEST+`<div class="c mid"><div class="m">Your balance</div><div class="gold" style="font-size:40px">${rs(+(D.me.dep+D.me.win).toFixed(2))}</div><div class="m">Deposit ${rs(D.me.dep)} · Winnings ${rs(D.me.win)}</div></div><div class="two"><a class="btn" href="#add">+ Add money</a><a class="btn o" href="#withdraw">Withdraw</a></div><h2>History</h2><div class="c">${D.history.map(h=>row(esc(h.text)+'<div class="m">'+new Date(h.time).toLocaleDateString('en-IN')+'</div>',(h.amount>0?'+ ':'- ')+rs(Math.abs(h.amount)),h.amount>0?'green':'')).join('')||'<span class="m">Nothing yet.</span>'}</div>`+nav('wallet');
+function qr(){let r=7,c='';for(let x=0;x<25;x++)for(let y=0;y<25;y++){r=(r*48271)%2147483647;if(r%100<45)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<div class="qr"><svg viewBox="0 0 25 25">${c}</svg><em>SAMPLE</em></div>`}
+V.add=()=>{const min=D.settings.minDeposit,v=Math.max(amount||min,min);return bar()+TEST+`<h2>Add money</h2><div class="tabs">${[...new Set([min,50,100,200])].filter(x=>x>=min).map(x=>`<button data-amt="${x}" class="${v===x?'on':''}">${rs(x)}</button>`).join('')}</div><form id="deposit"><input name="amount" type="number" min="${min}" max="10000" step="1" value="${v}" required><div class="m">Minimum deposit ${rs(min)}</div>${qr()}<div class="m mid">The real QR comes from the payment gateway later.</div><button class="btn">Pretend I paid (test)</button></form>`+nav('wallet')};
+V.withdraw=()=>bar()+TEST+`<h2>Withdraw winnings</h2><div class="c">${row('You can withdraw',rs(D.me.win),'gold')}${row('Minimum',rs(D.settings.minWithdraw))}</div><form id="withdraw"><input name="amount" type="number" min="${D.settings.minWithdraw}" step="1" placeholder="Amount" required><input name="upi" placeholder="Your UPI ID" required><button class="btn">Request withdrawal</button></form><div class="c">${D.withdrawals.map(w=>row(rs(w.amount),esc(w.status))).join('')||'<span class="m">No requests yet.</span>'}</div>`+nav('wallet');
+V.matches=()=>{const l=D.matches.filter(m=>m.mine).reverse();return bar()+'<h2>My matches</h2>'+(l.map(m=>`<div class="c"><b>${esc(m.name)}</b><div class="m">${esc(when(m.date))} · ${esc(m.map)} · ${esc(m.status)}</div>${m.status==='Finished'?row('Your kills',m.mine.kills)+row('You earned',rs(m.mine.earned),'gold'):m.status==='Cancelled'?'<div class="m">Cancelled. Any fee went back to your wallet.</div>':m.mine.room?row('Room ID',esc(m.mine.room),'gold')+row('Password',esc(m.mine.pass),'gold'):'<div class="m">Room ID and password show here before the match.</div>'}</div>`).join('')||'<div class="c m">You have not joined a match yet.</div>')+'<button class="btn o" data-refresh>Refresh</button>'+nav('matches')};
+V.ranks=()=>bar()+'<h2>Leaderboard</h2><div class="tabs">'+[['all','All'],['week','Weekly'],['month','Monthly']].map(([k,n])=>`<button data-period="${k}" class="${period===k?'on':''}">${n}</button>`).join('')+'</div><div class="c">'+(D.ranks[period].map((r,i)=>row(i+1+'. '+esc(r.name),r.points+' pts',i<3?'gold':'')).join('')||'<span class="m">No results yet.</span>')+'</div><div class="m mid">1 point per kill, 5 per win.</div>'+nav('ranks');
+const avatar=p=>`<img class="av" id="av" src="${esc(p||'icon.jpg')}" alt="">`;
+const links='<a class="c" href="#support">Support ›</a><a class="c" href="#rules">Rules and refunds ›</a><a class="c" href="#privacy">Privacy policy ›</a>';
+V.profile=()=>{const u=D.me;return bar()+`<div class="mid">${avatar(u.photo)}<h2>${esc(u.name)}</h2><div class="m">${u.uid?'UID '+esc(u.uid):'UID not added'}</div></div><a class="btn" href="#edit">✎ Edit profile</a><div class="two"><div class="c mid"><b class="big">${u.played}</b><div class="m">Matches</div></div><div class="c mid"><b class="big">${u.kills}</b><div class="m">Kills</div></div></div>${links}<button class="btn o" data-logout>Log out</button>`+nav('profile')};
+V.edit=()=>{const u=D.me,lock=u.locked?'disabled':'';return bar()+`<h2>Edit profile</h2><div class="mid">${avatar(photo||u.photo)}<label><a>Change photo</a><input type="file" id="file" accept="image/*" hidden></label></div><form id="profileForm"><label>Player name</label><input name="name" maxlength="30" value="${esc(u.name)}" required><label>In-game name</label><input name="ign" maxlength="30" value="${esc(u.ign)}" ${lock}><label>Free Fire MAX UID</label><input name="uid" inputmode="numeric" maxlength="14" value="${esc(u.uid)}" ${lock}>${u.locked?'<div class="m">UID and in-game name are locked until your joined match ends.</div>':''}<label>WhatsApp number</label><input name="whatsapp" inputmode="numeric" maxlength="10" value="${esc(u.whatsapp)}"><button class="btn">Save changes</button></form>`+nav('profile')};
+V.support=()=>bar()+'<h2>Support</h2>'+(D.settings.support.map((s,i)=>`<a class="btn" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(s)}">Chat with Support ${i+1}</a>`).join('')||'<div class="c m">Telegram chat is coming soon.</div>')+'<div class="c"><b>Money added but not showing?</b><div class="m">Pull to refresh. If it is still missing, message support with the time and amount.</div><b>How do I get the room ID?</b><div class="m">Open My matches before the start time.</div><b>When are prizes paid?</b><div class="m">To your wallet after the results are checked.</div></div>'+nav('profile');
+V.rules=()=>bar()+'<h2>Rules and refunds</h2><div class="c"><p>• Join with your own UID. Play with the same account.</p><p>• No hacks, emulators or teaming in solo matches.</p><p>• Revival is off in Full Map.</p><p>• Paid matches are for players 18 or older.</p><p>• Keep a result screenshot.</p><p>• If a match is cancelled, the entry fee returns to your wallet.</p><p>• Only winnings can be withdrawn.</p></div><div class="m">Not affiliated with or endorsed by Garena.</div>'+nav('profile');
+V.privacy=()=>bar()+'<h2>Privacy policy</h2><div class="c"><p>We save your name, mobile number, game UID, in-game name, WhatsApp number, photo, matches and wallet records to run tournaments. We do not sell them. Your in-game name can show on the leaderboard. Message support to delete your account.</p></div>'+nav('profile');
+
+/* admin */
+const field=(label,name,val,type='text')=>`<label>${label}</label><input name="${name}" type="${type}" value="${esc(val)}">`;
+const select=(label,name,opts,val)=>`<label>${label}</label><select name="${name}">${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`;
+V.admin=(page,id)=>{
+  const head='<div class="top"><img src="icon.jpg" alt=""><span>ADMIN</span><a class="bal" href="#home">Exit</a></div>';
+  if(!A)return head+'<form id="adminLogin"><input name="key" type="password" placeholder="Admin password" required><button class="btn">Open admin panel</button></form><div class="m">The password is in your sheet, CX_Settings tab.</div>';
+  const back='<a class="btn o" href="#admin">‹ Back</a>';
+  if(page==='edit'){const m=A.matches.find(x=>x.id===id)||{cat:'Full Map',name:'',fee:6,prize:0,kill:5,slots:48,min:20,date:'',map:'Bermuda',status:'Open',room:'',pass:''};
+    return head+`<h2>${m.id?'Edit match':'New match'}</h2><form id="adminMatch" data-id="${m.id||''}">${select('Category','cat',CATS,m.cat)}${field('Name','name',m.name)}<div class="two"><div>${field('Entry fee ₹','fee',m.fee,'number')}</div><div>${field('Per kill ₹','kill',m.kill,'number')}</div><div>${field('Winner prize ₹','prize',m.prize,'number')}</div><div>${field('Total players','slots',m.slots,'number')}</div><div>${field('Minimum players','min',m.min,'number')}</div><div>${select('Status','status',['Open','Closed'],m.status)}</div></div>${field('Date and time','date',m.date,'datetime-local')}${select('Map','map',MAPS,m.map)}${field('Room ID','room',m.room)}${field('Room password','pass',m.pass)}<div class="m">Players see the room ID as soon as you save it.</div><button class="btn">Save match</button></form>${back}`}
+  if(page==='results'){const m=A.matches.find(x=>x.id===id);if(!m)return head+back;
+    return head+`<h2>Results: ${esc(m.name)}</h2><form id="adminResults" data-id="${m.id}">${m.players.map(p=>`<div class="c"><b>${esc(p.ign)}</b><div class="m">UID ${esc(p.uid)}</div>${m.kill?`<label>Kills</label><input type="number" min="0" name="k_${p.id}" value="0">`:''}${m.prize?`<label><input type="checkbox" name="w_${p.id}">Winner</label>`:''}</div>`).join('')||'<div class="c m">No players joined.</div>'}<button class="btn">Pay rewards and finish</button></form><div class="m">Check carefully. This cannot be undone.</div><button class="btn o" data-cancel="${m.id}">Cancel match and refund</button>${back}`}
+  if(page==='players')return head+'<h2>All players</h2>'+(A.players.map(p=>`<div class="c"><b>${esc(p.name)}</b><div class="m">${esc(p.phone)} · ${esc(p.ign)} ${esc(p.uid)}</div>${row('Deposit / Winnings',rs(p.dep)+' / '+rs(p.win))}<button class="btn o" data-pin="${p.id}">Reset PIN</button></div>`).join('')||'<div class="c m">No players yet.</div>')+back;
+  if(page==='withdrawals')return head+'<h2>Withdrawal requests</h2>'+TEST+(A.requests.map(w=>`<div class="c"><b>${rs(w.amount)}</b> to ${esc(w.upi)}<div class="m">${esc(w.name)} · ${esc(w.phone)}</div><div class="two"><button class="btn" data-pay="${w.id}">Mark paid</button><button class="btn o" data-reject="${w.id}">Reject</button></div></div>`).join('')||'<div class="c m">No waiting requests.</div>')+back;
+  if(page==='settings'){const s=A.settings;return head+`<h2>Settings</h2><form id="adminSettings">${field('Minimum deposit ₹','minDeposit',s.minDeposit,'number')}${field('Minimum withdrawal ₹','minWithdraw',s.minWithdraw,'number')}${field('Telegram username 1','support1',s.support[0]||'')}${field('Telegram username 2','support2',s.support[1]||'')}<button class="btn">Save settings</button></form>${back}`}
+  const live=A.matches.filter(m=>['Open','Closed'].includes(m.status));
+  return head+`<a class="btn" href="#admin/edit">+ Add new match</a><div class="two"><a class="btn o" href="#admin/withdrawals">Withdrawals (${A.requests.length})</a><a class="btn o" href="#admin/players">Players (${A.players.length})</a></div><a class="btn o" href="#admin/settings">Settings and support</a><h2>Matches</h2>`+live.map(m=>`<div class="c"><b>${esc(m.name)}</b><div class="m">${esc(when(m.date))} · ${m.joined}/${m.slots} · ${m.status}</div><div class="two"><a class="btn o" href="#admin/edit/${m.id}">Edit</a><a class="btn" href="#admin/results/${m.id}">Results</a></div></div>`).join('');
+};
+
+function render(){
+  if(!loaded)return;
+  let [r,a,b]=location.hash.slice(1).split('/');r=V[r]?r:'home';
+  if(!D){$('#app').innerHTML=bar()+'<div class="c">Could not load. Check your internet.</div><button class="btn" data-refresh>Try again</button>';return}
+  if(['wallet','add','withdraw','matches','profile','edit'].includes(r)&&!D.me)r='login';
+  if(r==='login'&&D.me)r='profile';
+  $('#app').innerHTML=V[r](a,b);
+  const sl=$('#sl');if(sl)sl.onscroll=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll('#dots i').forEach((d,j)=>d.className=i===j?'on':'')};
+}
+setInterval(()=>{const sl=$('#sl');if(sl&&!document.hidden)sl.scrollTo({left:((Math.round(sl.scrollLeft/sl.clientWidth)+1)%4)*sl.clientWidth,behavior:'smooth'})},3000);
+addEventListener('hashchange',()=>{photo='';render();scrollTo(0,0)});
+
+async function adm(a,d,msg,go){const j=await api(a,{...d,key:adminKey});if(!j)return;A=j;if(msg)toast(msg);
+  const p=await api(token?'state':'public',{},true);if(p)D=p;
+  if(go&&location.hash!==go)location.hash=go;else render()}
+addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+  if(f.id==='login'||f.id==='signup'){const j=await api(f.id,d);if(j){token=j.token;put('cx_token',token);D=j;location.hash=f.id==='signup'?'#edit':'#home'}}
+  else if(f.id==='join')act('join',{match:f.dataset.id,adult:!!d.adult},'Joined! See My matches.','#matches');
+  else if(f.id==='deposit'){amount=0;act('deposit',d,'Test money added','#wallet')}
+  else if(f.id==='withdraw')act('withdraw',d,'Request sent');
+  else if(f.id==='profileForm'){const u=D.me;await act('profile',{name:d.name,ign:d.ign??u.ign,uid:d.uid??u.uid,whatsapp:d.whatsapp,photo},'Profile saved','#profile')}
+  else if(f.id==='adminLogin'){adminKey=d.key;adm('adminState',{})}
+  else if(f.id==='adminMatch')adm('adminSaveMatch',{match:{...d,id:f.dataset.id}},'Match saved','#admin');
+  else if(f.id==='adminSettings')adm('adminSettings',d,'Settings saved','#admin');
+  else if(f.id==='adminResults'){if(!confirm('Pay these rewards and finish the match?'))return;const m=A.matches.find(x=>x.id===f.dataset.id),res={};m.players.forEach(p=>res[p.id]={kills:+(d['k_'+p.id]||0),won:!!d['w_'+p.id]});adm('adminResults',{id:m.id,results:res},'Rewards paid','#admin')}
 });
+addEventListener('click',e=>{
+  const s=e.target.closest('.slide');if(s){tab=s.dataset.cat;render();return}
+  const t=e.target.closest('button');if(!t)return;const x=t.dataset;
+  if(x.tab){tab=x.tab;render()}else if(x.period){period=x.period;render()}else if(x.amt){amount=+x.amt;render()}
+  else if('refresh' in x)load();
+  else if('logout' in x){api('logout',{},true);token='';put('cx_token','');D.me=null;location.hash='#login';load()}
+  else if(x.cancel){if(confirm('Cancel this match and refund everyone?'))adm('adminCancel',{id:x.cancel},'Match cancelled','#admin')}
+  else if(x.pay){if(confirm('Mark as paid?'))adm('adminWithdraw',{id:x.pay,pay:true},'Marked paid')}
+  else if(x.reject){if(confirm('Reject and return the money?'))adm('adminWithdraw',{id:x.reject},'Returned to player')}
+  else if(x.pin){const pin=prompt('New 6 digit PIN for this player');if(pin)adm('adminResetPin',{id:x.pin,pin},'PIN changed')}
+});
+addEventListener('change',e=>{
+  if(e.target.id!=='file'||!e.target.files[0])return;
+  const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+  img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);photo=c.toDataURL('image/jpeg',.8);$('#av').src=photo;URL.revokeObjectURL(url)};
+  img.onerror=()=>toast('Pick a photo file.');img.src=url;
+});
+for(let i=0;i<28;i++){const p=document.createElement('div');p.className='spark';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:-${Math.random()*4}s`;$('#splash').insertBefore(p,$('.foot'))}
+const hide=()=>{const s=$("#splash");if(!s)return;s.style.opacity=0;setTimeout(()=>s.remove(),500)},started=Date.now();load().then(()=>setTimeout(hide,Math.max(0,2800-(Date.now()-started))));
+setTimeout(()=>{if(!loaded){loaded=true;render()}hide()},8000);
 </script></body></html>
