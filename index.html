@@ -4,7 +4,7 @@
 body{background:#08050f;color:#f4efff;font:15px/1.45 system-ui,sans-serif}
 #app{max-width:460px;margin:auto;min-height:100vh;padding:16px 16px 90px;background:radial-gradient(90% 320px at 50% 0,#31086b,transparent)}
 i{color:#b45cff}h2{font-size:19px;margin:14px 0 10px}a{color:#c98bff;text-decoration:none}
-.top{display:flex;align-items:center;gap:8px;font:italic 900 23px system-ui;margin-bottom:12px}.top img{height:34px;border-radius:9px}.bal{margin-left:auto;font:700 14px system-ui;background:#2b0d55;padding:7px 14px;border-radius:20px;color:#fff}
+.top{user-select:none;-webkit-user-select:none;display:flex;align-items:center;gap:8px;font:italic 900 23px system-ui;margin-bottom:12px}.top img{height:34px;border-radius:9px}.bal{margin-left:auto;font:700 14px system-ui;background:#2b0d55;padding:7px 14px;border-radius:20px;color:#fff}
 .c{display:block;background:#140d23;border:1px solid #2e2148;border-radius:16px;padding:13px 14px;margin-bottom:10px;color:inherit}
 .gold{color:#ffd23f;font-weight:900}.green{color:#5dffa0}.red{color:#ff7a8a}.m{color:#a596c4;font-size:13px;margin:3px 0}.mid{text-align:center}.big{font-size:19px}
 .btn{display:block;width:100%;border:0;background:linear-gradient(90deg,#7a0ee0,#a82bff);color:#fff;border-radius:12px;padding:13px;text-align:center;font:800 15px system-ui;margin:9px 0;cursor:pointer}
@@ -146,7 +146,9 @@ addEventListener('submit',async e=>{
   else if(f.id==='adminSettings')adm('adminSettings',d,'Settings saved','#admin');
   else if(f.id==='adminResults'){if(!confirm('Pay these rewards and finish the match?'))return;const m=A.matches.find(x=>x.id===f.dataset.id),res={};m.players.forEach(p=>res[p.id]={kills:+(d['k_'+p.id]||0),won:!!d['w_'+p.id]});adm('adminResults',{id:m.id,results:res},'Rewards paid','#admin')}
 });
+let taps=0,tapTime=0;
 addEventListener('click',e=>{
+  if(e.target.closest('.top img,.top>span')){taps=Date.now()-tapTime<1500?taps+1:1;tapTime=Date.now();if(taps>=5){taps=0;location.hash='#admin'}return}
   const s=e.target.closest('.slide');if(s){tab=s.dataset.cat;render();return}
   const t=e.target.closest('button');if(!t)return;const x=t.dataset;
   if(x.tab){tab=x.tab;render()}else if(x.period){period=x.period;render()}else if(x.amt){amount=+x.amt;render()}
