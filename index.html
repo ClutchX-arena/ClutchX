@@ -33,9 +33,24 @@ input:disabled{opacity:.5}label{font-size:13px;color:#a596c4}label input[type=ch
 .foot{position:absolute;left:0;right:0;bottom:22px;text-align:center}.foot img{width:34%;max-width:160px}
 .bar{height:6px;width:56%;max-width:260px;margin:8px auto;background:#3c2d1e;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:#ffaa1e;animation:fill 2.8s ease-in-out forwards}
 @keyframes zoom{to{transform:translate(-50%,-50%) scale(1.08)}}@keyframes pulse{50%{opacity:.35}}@keyframes drift{to{transform:translateX(18%)}}@keyframes rise{to{transform:translate(30px,-90vh);opacity:0}}@keyframes fill{from{width:4%}to{width:100%}}
+
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.97)}100%{transform:none}}
+#pg.r>:not(.nav){animation:inR .32s cubic-bezier(.2,.8,.2,1)}#pg.l>:not(.nav){animation:inL .32s cubic-bezier(.2,.8,.2,1)}#pg.n>:not(.nav){animation:up .3s ease-out}
+#pg.r .c,#pg.l .c,#pg.n .c{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}
+#pg .c:nth-of-type(2){animation-delay:.04s}#pg .c:nth-of-type(3){animation-delay:.08s}#pg .c:nth-of-type(4){animation-delay:.12s}#pg .c:nth-of-type(5){animation-delay:.16s}#pg .c:nth-of-type(n+6){animation-delay:.2s}
+.btn,.c,.tabs button,.nav a{transition:transform .15s ease,opacity .2s,background .2s}
+.btn:active,a.c:active,.tabs button:active{transform:scale(.97)}
+.nav a span{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.nav a.on span{transform:translateY(-2px) scale(1.18)}
+.tabs button.on{animation:pop .25s ease-out}
+#toast{animation:up .25s ease-out}
+.slide div b{animation:up .6s ease-out backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="splash"><div id="art"><img src="loading.jpg" alt=""><div class="eye"></div><div class="smoke"></div></div><div class="foot"><img src="logo.png" alt="ClutchX"><div class="bar"><b></b></div><div class="m">LOADING</div></div></div>
-<div id="app"></div><div id="busy">Please wait...</div><div id="toast"></div>
+<div id="app"><div id="pg"></div></div><div id="busy">Please wait...</div><div id="toast"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxvz0NMCKEOfVJPvLZDbmLMKqTPymu-ruK7PVRxvNIHKU6A680EcTebSIs6SZI04yZz0A/exec';
 const $=s=>document.querySelector(s);
@@ -124,10 +139,13 @@ V.admin=(page,id)=>{
 function render(){
   if(!loaded)return;
   let [r,a,b]=location.hash.slice(1).split('/');r=V[r]?r:'home';
-  if(!D){$('#app').innerHTML=bar()+'<div class="c">Could not load. Check your internet.</div><button class="btn" data-refresh>Try again</button>';return}
+  if(!D){$('#pg').innerHTML=bar()+'<div class="c">Could not load. Check your internet.</div><button class="btn" data-refresh>Try again</button>';return}
   if(['wallet','add','withdraw','matches','profile','edit'].includes(r)&&!D.me)r='login';
   if(r==='login'&&D.me)r='profile';
-  $('#app').innerHTML=V[r](a,b);
+  const order=['home','wallet','matches','ranks','profile'],cur=r+(a||''),pg=$('#pg'),same=pg.dataset.k===cur;
+  const from=order.indexOf(pg.dataset.r),to=order.indexOf(r);
+  const cls=same?'':!pg.dataset.k?'n':(from>=0&&to>=0)?(to>=from?'r':'l'):(['match','add','withdraw','edit','support','rules','privacy'].includes(r)?'r':'l');
+  pg.dataset.k=cur;pg.dataset.r=r;pg.className=cls;pg.innerHTML=V[r](a,b);
   const sl=$('#sl');if(sl)sl.onscroll=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll('#dots i').forEach((d,j)=>d.className=i===j?'on':'')};
 }
 setInterval(()=>{const sl=$('#sl');if(sl&&!document.hidden)sl.scrollTo({left:((Math.round(sl.scrollLeft/sl.clientWidth)+1)%4)*sl.clientWidth,behavior:'smooth'})},3000);
